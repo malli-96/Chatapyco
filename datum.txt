@@ -1,0 +1,10 @@
+# ================================================================
+#  TERMÍN CHATY – upravuj jen dva řádky dole (řádky s # se ignorují)
+#
+#  1. řádek: název akce
+#  2. řádek: datum a čas začátku ve tvaru  DEN.MĚSÍC.ROK HODINA:MINUTA
+#            např.  14.5.2027 15:00
+# ================================================================
+
+NHL Jaro 2027
+14.5.2027 15:00

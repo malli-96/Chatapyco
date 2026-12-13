@@ -2,9 +2,65 @@
 <html lang="cs">
 <head>
   <meta charset="UTF-8">
-  <title>Chatapyco</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chata, pyčo!</title>
+  <meta name="description" content="Chata, pyčo! – deníky, kravyny a poezyje z chaty.">
+  <meta name="robots" content="index, nofollow">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;700;800&display=swap&subset=latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <h1>Vítejte na Chatapyco</h1>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">CHATA, PYČO!</a>
+      <button class="nav-toggle" aria-label="Menu">☰</button>
+      <ul class="nav">
+        <li><a href="index.html" class="active">CHATA</a></li>
+        <li><a href="archyf.html">ARCHYF</a></li>
+        <li><a href="kravyny.html">KRAVYNY</a></li>
+        <li><a href="poezyje.html">POEZYJE</a></li>
+        <li><a href="fotky.html">FOTKY</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>CHATA, PYČO!</h1>
+      <div class="event-name" id="event-name" hidden></div>
+      <div class="event-date" id="event-date">Načítám termín…</div>
+      <div class="countdown" id="countdown"></div>
+    </div>
+    <a class="scroll-hint" href="#dal" aria-label="Dolů">⌄</a>
+  </section>
+
+  <main class="page" id="dal">
+    <div class="tiles">
+      <a class="tile" href="archyf.html">
+        <img src="img/deniky/denik_podzim_2020.jpg" alt="Deník NHL" loading="lazy">
+        <div><h3>ARCHYF</h3><p>Deníky NHL od roku 2013 až po současnost.</p></div>
+      </a>
+      <a class="tile" href="kravyny.html">
+        <img src="img/kravyny/chata034.jpg" alt="Kravyny" loading="lazy">
+        <div><h3>KRAVYNY</h3><p>Obrázky, na který se nezapomíná.</p></div>
+      </a>
+      <a class="tile" href="poezyje.html">
+        <img src="img/fotky/novejsi/07.jpg" alt="Pivo v lese" loading="lazy">
+        <div><h3>POEZYJE</h3><p>Verše, ze kterých by Neruda valil zraky.</p></div>
+      </a>
+      <a class="tile" href="fotky.html">
+        <img src="img/fotky/bohdalov/03_n.jpg" alt="Sudy v kufru" loading="lazy">
+        <div><h3>FOTKY</h3><p>Výběr toho nejlepšího od roku 2002.</p></div>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© Chata, pyčo! Všechna práva vychlastána.</p>
+  </footer>
+  <script src="js/main.js"></script>
 </body>
 </html>

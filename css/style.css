@@ -1,0 +1,204 @@
+/* ===== CHATA, PYČO! ===== */
+:root {
+  --bg: #14110f;
+  --bg2: #1d1915;
+  --card: #241f1a;
+  --line: #3a322a;
+  --text: #ece6dc;
+  --muted: #a89c8c;
+  --amber: #f5a524;
+  --fire: #e8551c;
+  --radius: 14px;
+  --head: "Bungee", "Arial Black", Impact, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--amber); }
+
+/* ---------- hlavička a menu ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(20, 17, 15, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .wrap {
+  max-width: 1200px; margin: 0 auto; padding: 10px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.brand {
+  font-family: var(--head); font-size: 22px; text-decoration: none; letter-spacing: .5px;
+  background: linear-gradient(180deg, #ffd34d 0%, var(--amber) 45%, var(--fire) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  white-space: nowrap;
+}
+.nav { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.nav a {
+  display: block; padding: 8px 14px; border-radius: 999px;
+  color: var(--muted); text-decoration: none; font-weight: 700; font-size: 14px; letter-spacing: 1.5px;
+  transition: color .2s, background .2s;
+}
+.nav a:hover { color: var(--text); background: var(--card); }
+.nav a.active { color: #1a1300; background: var(--amber); }
+.nav-toggle {
+  display: none; background: none; border: 1px solid var(--line); color: var(--text);
+  border-radius: 10px; padding: 6px 12px; font-size: 20px; cursor: pointer;
+}
+@media (max-width: 760px) {
+  .nav-toggle { display: block; }
+  .nav {
+    display: none; position: absolute; left: 0; right: 0; top: 100%;
+    flex-direction: column; background: var(--bg2); padding: 10px 20px 16px; border-bottom: 1px solid var(--line);
+  }
+  .nav.open { display: flex; }
+  .nav a { padding: 12px 14px; }
+}
+
+/* ---------- úvod (hero) ---------- */
+.hero {
+  position: relative; min-height: calc(100vh - 58px); min-height: calc(100svh - 58px);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 40px 20px 60px; overflow: hidden;
+  background: url(../img/chata-hero.jpg) center 55% / cover no-repeat;
+}
+@media (max-width: 760px) { .hero { background-image: url(../img/chata-hero-mobil.jpg); } }
+.hero::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(0,0,0,.35) 0%, rgba(0,0,0,.15) 40%, rgba(0,0,0,.45) 85%),
+    linear-gradient(180deg, rgba(20,17,15,.2) 0%, rgba(20,17,15,.1) 55%, var(--bg) 100%);
+}
+.hero-inner { position: relative; max-width: 900px; width: 100%; }
+.hero h1 {
+  font-family: var(--head); font-weight: 400; margin: 0 0 10px;
+  font-size: clamp(44px, 10vw, 118px); line-height: 1;
+  background: linear-gradient(180deg, #fff1a8 0%, #ffc531 35%, var(--amber) 55%, var(--fire) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 6px 18px rgba(0,0,0,.7));
+}
+.event-name {
+  display: inline-block; margin: 18px 0 6px; padding: 6px 18px; border-radius: 999px;
+  background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.18);
+  font-weight: 800; letter-spacing: 3px; text-transform: uppercase; font-size: 15px;
+}
+.event-name[hidden] { display: none; }
+.event-date {
+  font-size: clamp(24px, 4.5vw, 42px); font-weight: 800; margin: 8px 0 26px;
+  text-shadow: 0 3px 14px rgba(0,0,0,.9);
+}
+.countdown { display: flex; justify-content: center; gap: clamp(8px, 2vw, 18px); flex-wrap: wrap; }
+.countdown .unit {
+  min-width: clamp(72px, 17vw, 130px); padding: 14px 10px 10px; border-radius: var(--radius);
+  background: rgba(15, 12, 10, .72); border: 1px solid rgba(245,165,36,.35);
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+}
+.countdown .num {
+  display: block; font-family: var(--head); font-size: clamp(30px, 6vw, 58px); line-height: 1.1; color: var(--amber);
+  font-variant-numeric: tabular-nums;
+}
+.countdown .lbl { display: block; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.countdown-done {
+  font-family: var(--head); font-size: clamp(28px, 6vw, 56px); color: var(--amber);
+  text-shadow: 0 4px 18px rgba(0,0,0,.8);
+}
+.scroll-hint {
+  position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+  color: var(--muted); text-decoration: none; font-size: 28px; animation: bob 2s infinite;
+}
+@keyframes bob { 50% { transform: translate(-50%, 8px); } }
+
+/* ---------- obecné sekce ---------- */
+.page { max-width: 1200px; margin: 0 auto; padding: 50px 20px 70px; }
+.page-title {
+  font-family: var(--head); font-weight: 400; font-size: clamp(34px, 6vw, 60px); margin: 0 0 6px; color: var(--amber);
+}
+.page-lead { color: var(--muted); margin: 0 0 40px; font-size: 18px; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.tile {
+  display: block; text-decoration: none; color: var(--text);
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  transition: transform .2s, border-color .2s;
+}
+.tile:hover { transform: translateY(-4px); border-color: var(--amber); }
+.tile img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.tile div { padding: 14px 18px 18px; }
+.tile h3 { margin: 0 0 4px; font-size: 19px; letter-spacing: 1px; }
+.tile p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* ---------- ARCHYF (deníky) ---------- */
+.diaries { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 26px; }
+.diary {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  display: flex; flex-direction: column; transition: transform .2s, border-color .2s;
+}
+.diary:hover { transform: translateY(-4px); border-color: var(--amber); }
+.diary a.cover { display: block; background: #000; }
+.diary img { width: 100%; aspect-ratio: 290/405; object-fit: cover; }
+.diary .info { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.diary .season { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--amber); font-weight: 800; }
+.diary h3 { margin: 0; font-size: 20px; }
+.diary p { margin: 0; color: var(--muted); font-style: italic; flex: 1; }
+.diary .pdf { margin-top: 8px; font-size: 14px; font-weight: 700; text-decoration: none; }
+.diary.soon { opacity: .55; }
+
+/* ---------- KRAVYNY a FOTKY (galerie) ---------- */
+.gallery { columns: 3 300px; column-gap: 16px; }
+.gallery > * { break-inside: avoid; margin: 0 0 16px; }
+.gallery a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+.gallery img { width: 100%; transition: transform .3s, opacity .3s; }
+.gallery a:hover img { transform: scale(1.03); opacity: .9; }
+.video { position: relative; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.album { margin-bottom: 54px; }
+.album h2 { font-size: 24px; margin: 0 0 4px; }
+.album .meta { color: var(--muted); margin: 0 0 18px; font-size: 15px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.grid a { display: block; border-radius: 8px; overflow: hidden; background: #000; }
+.grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; transition: transform .3s; }
+.grid a:hover img { transform: scale(1.05); }
+
+/* ---------- POEZYJE ---------- */
+.poems { columns: 2 420px; column-gap: 26px; }
+.poem {
+  break-inside: avoid; margin: 0 0 26px; padding: 22px 26px;
+  background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: var(--radius);
+}
+.poem h3 { margin: 0 0 10px; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--amber); }
+.poem p { margin: 0 0 14px; white-space: pre-line; font-family: Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.65; }
+.poem p:last-child { margin-bottom: 0; }
+
+/* ---------- lightbox ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.93);
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 94vw; max-height: 88vh; border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,.7); }
+.lightbox button {
+  position: absolute; background: rgba(255,255,255,.08); border: 0; color: #fff; cursor: pointer;
+  font-size: 30px; width: 54px; height: 54px; border-radius: 50%;
+}
+.lightbox button:hover { background: rgba(255,255,255,.2); }
+.lightbox .lb-close { top: 16px; right: 16px; }
+.lightbox .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox .lb-count { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: var(--muted); font-size: 14px; }
+
+/* ---------- patička ---------- */
+.site-footer {
+  border-top: 1px solid var(--line); text-align: center; padding: 26px 20px; color: var(--muted); font-size: 14px;
+}
+.site-footer img { width: 34px; display: inline-block; vertical-align: middle; opacity: .8; }
