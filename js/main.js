@@ -123,3 +123,109 @@ document.addEventListener("click", function (e) {
     if (e.key === "ArrowRight") show(idx + 1);
   });
 })();
+
+// ---------- Kouř z komína (jen na úvodní stránce) ----------
+(function () {
+  var hero = document.querySelector(".hero");
+  if (!hero || !window.requestAnimationFrame) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  // Poloha vrcholu komína ve fotce (podíl šířky a výšky obrázku) a poměr stran fotky
+  var CHIMNEY_X = 0.497, CHIMNEY_Y = 0.212, IMG_RATIO = 2400 / 1800, BG_POS_Y = 0.55;
+
+  var canvas = document.createElement("canvas");
+  canvas.className = "smoke";
+  canvas.setAttribute("aria-hidden", "true");
+  hero.insertBefore(canvas, hero.firstChild);
+  var ctx = canvas.getContext("2d");
+
+  // Předkreslený měkký obláček
+  var sprite = document.createElement("canvas");
+  sprite.width = sprite.height = 128;
+  var s = sprite.getContext("2d");
+  var g = s.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, "rgba(235,232,228,1)");
+  g.addColorStop(0.45, "rgba(215,212,208,.55)");
+  g.addColorStop(1, "rgba(200,198,195,0)");
+  s.fillStyle = g;
+  s.fillRect(0, 0, 128, 128);
+
+  var W, H, dpr, cx, cy, scale, parts = [], last = 0, acc = 0;
+
+  function layout() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = hero.clientWidth; H = hero.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    // stejný výpočet jako background-size: cover; background-position: center 55%
+    var iw, ih;
+    if (W / H > IMG_RATIO) { iw = W; ih = W / IMG_RATIO; } else { ih = H; iw = H * IMG_RATIO; }
+    cx = (W - iw) * 0.5 + iw * CHIMNEY_X;
+    cy = (H - ih) * BG_POS_Y + ih * CHIMNEY_Y;
+    scale = iw / 1600;
+  }
+
+  function spawn() {
+    parts.push({
+      x: cx + (Math.random() - 0.5) * 8 * scale,
+      y: cy,
+      vx: (Math.random() - 0.3) * 6 * scale,
+      vy: -(22 + Math.random() * 14) * scale,
+      r: (7 + Math.random() * 5) * scale,
+      grow: (14 + Math.random() * 9) * scale,
+      life: 0,
+      max: 7 + Math.random() * 3,
+      rot: Math.random() * 6.28,
+      a: 0.42 + Math.random() * 0.14
+    });
+  }
+
+  function step(dt, t) {
+    acc += dt;
+    while (acc > 0.09) { spawn(); acc -= 0.09; }
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var p = parts[i];
+      p.life += dt;
+      if (p.life > p.max) { parts.splice(i, 1); continue; }
+      p.vx += 13 * scale * dt;            // vítr doprava, s výškou sílí
+      p.vy *= 1 - 0.12 * dt;              // kouř se nahoře zpomaluje
+      p.x += p.vx * dt + Math.sin(t / 900 + p.rot) * 4 * scale * dt;
+      p.y += p.vy * dt;
+      p.r += p.grow * dt;
+    }
+  }
+
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i], k = p.life / p.max;
+      ctx.globalAlpha = p.a * Math.min(1, k * 6) * (1 - k) * (1 - k);
+      ctx.drawImage(sprite, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function frame(t) {
+    var dt = last ? Math.min((t - last) / 1000, 0.05) : 0;
+    last = t;
+    step(dt, t);
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  function relayout() {
+    var ox = cx, oy = cy, os = scale;
+    layout();
+    // posune rozjetý kouř spolu s komínem
+    parts.forEach(function (p) {
+      p.x = cx + (p.x - ox) * scale / os; p.y = cy + (p.y - oy) * scale / os;
+      p.r *= scale / os; p.vx *= scale / os; p.vy *= scale / os; p.grow *= scale / os;
+    });
+  }
+
+  layout();
+  window.addEventListener("resize", relayout);
+  // předehřátí: kouř je vidět hned po načtení, nezačíná od nuly
+  for (var w = 0; w < 160; w++) step(0.05, w * 50);
+  requestAnimationFrame(frame);
+})();

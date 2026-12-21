@@ -79,6 +79,7 @@ a { color: var(--amber); }
     radial-gradient(ellipse at center, rgba(0,0,0,.35) 0%, rgba(0,0,0,.15) 40%, rgba(0,0,0,.45) 85%),
     linear-gradient(180deg, rgba(20,17,15,.2) 0%, rgba(20,17,15,.1) 55%, var(--bg) 100%);
 }
+.smoke { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero-inner { position: relative; max-width: 900px; width: 100%; }
 .hero h1 {
   font-family: var(--head); font-weight: 400; margin: 0 0 4px;
