@@ -131,7 +131,7 @@ document.addEventListener("click", function (e) {
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   // Poloha vrcholu komína ve fotce (podíl šířky a výšky obrázku) a poměr stran fotky
-  var CHIMNEY_X = 0.497, CHIMNEY_Y = 0.212, IMG_RATIO = 2400 / 1800, BG_POS_Y = 0;
+  var CHIMNEY_X = 0.497, CHIMNEY_Y = 0.212, IMG_RATIO = 2400 / 1800;
 
   var canvas = document.createElement("canvas");
   canvas.className = "smoke";
@@ -156,11 +156,16 @@ document.addEventListener("click", function (e) {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = hero.clientWidth; H = hero.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
-    // stejný výpočet jako background-size: cover; background-position: center top
+    // stejný výpočet jako background-size: cover; background-position podle style.css
     var iw, ih;
     if (W / H > IMG_RATIO) { iw = W; ih = W / IMG_RATIO; } else { ih = H; iw = H * IMG_RATIO; }
     cx = (W - iw) * 0.5 + iw * CHIMNEY_X;
-    cy = (H - ih) * BG_POS_Y + ih * CHIMNEY_Y;
+    var off = 0; // o kolik je fotka posunutá nahoru
+    if (window.matchMedia && matchMedia("(min-width: 900px) and (min-aspect-ratio: 5/4)").matches) {
+      off = Math.min(0, Math.max(H - ih, 155 - ih * CHIMNEY_Y));
+    }
+    hero.style.backgroundPosition = "center " + off + "px";
+    cy = off + ih * CHIMNEY_Y;
     scale = iw / 1600;
   }
 

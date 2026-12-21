@@ -215,6 +215,10 @@ a { color: var(--amber); }
 
 /* Široké obrazovky: nápis v obloze nad střechou, termín a odpočet až pod komínem */
 @media (min-width: 900px) and (min-aspect-ratio: 5/4) {
-  .hero { align-items: flex-start; padding-top: 14px; }
-  .hero .event-name { margin-top: max(18px, calc(21vw - 190px)); }
+  /* komín drží 155 px pod horním okrajem fotky, tedy těsně pod nápisem; stejný výpočet je v main.js */
+  .hero {
+    align-items: flex-start; padding-top: 6px;
+    background-position: center min(0px, max(calc(100vh - 46px - 75vw), calc(155px - 15.9vw)));
+  }
+  .hero .event-name { margin-top: max(18px, calc(5.1vw - 20px)); }
 }
