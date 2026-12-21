@@ -70,7 +70,7 @@ a { color: var(--amber); }
   position: relative; min-height: calc(100vh - 58px); min-height: calc(100svh - 58px);
   display: flex; align-items: center; justify-content: center; text-align: center;
   padding: 40px 20px 60px; overflow: hidden;
-  background: url(../img/chata-hero.jpg) center 55% / cover no-repeat;
+  background: url(../img/chata-hero.jpg) center top / cover no-repeat;
 }
 @media (max-width: 760px) { .hero { background-image: url(../img/chata-hero-mobil.jpg); } }
 .hero::before {
@@ -89,6 +89,14 @@ a { color: var(--amber); }
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 6px 18px rgba(0,0,0,.7));
 }
+.hero h1 .o { position: relative; display: inline-block; }
+.hero h1 .o.head-on .o-letter { visibility: hidden; }
+.hero h1 .o img {
+  position: absolute; left: 50%; top: 50%; width: 1.1em; height: 1.1em; max-width: none; object-fit: contain;
+  transform: translate(-50%, -50%) scale(.3); opacity: 0; transition: transform .16s ease-out, opacity .1s; pointer-events: none;
+}
+.hero h1 .o.head-on img { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+@media (prefers-reduced-motion: reduce) { .hero h1 .o img { transition: none; } }
 .event-name {
   display: inline-block; margin: 18px 0 6px; padding: 6px 18px; border-radius: 999px;
   background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.18);
@@ -204,3 +212,9 @@ a { color: var(--amber); }
   border-top: 1px solid var(--line); text-align: center; padding: 26px 20px; color: var(--muted); font-size: 14px;
 }
 .site-footer img { width: 34px; display: inline-block; vertical-align: middle; opacity: .8; }
+
+/* Široké obrazovky: nápis v obloze nad střechou, termín a odpočet až pod komínem */
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .hero { align-items: flex-start; padding-top: 14px; }
+  .hero .event-name { margin-top: max(18px, calc(21vw - 190px)); }
+}

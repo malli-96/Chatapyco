@@ -131,7 +131,7 @@ document.addEventListener("click", function (e) {
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   // Poloha vrcholu komína ve fotce (podíl šířky a výšky obrázku) a poměr stran fotky
-  var CHIMNEY_X = 0.497, CHIMNEY_Y = 0.212, IMG_RATIO = 2400 / 1800, BG_POS_Y = 0.55;
+  var CHIMNEY_X = 0.497, CHIMNEY_Y = 0.212, IMG_RATIO = 2400 / 1800, BG_POS_Y = 0;
 
   var canvas = document.createElement("canvas");
   canvas.className = "smoke";
@@ -156,7 +156,7 @@ document.addEventListener("click", function (e) {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = hero.clientWidth; H = hero.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
-    // stejný výpočet jako background-size: cover; background-position: center 55%
+    // stejný výpočet jako background-size: cover; background-position: center top
     var iw, ih;
     if (W / H > IMG_RATIO) { iw = W; ih = W / IMG_RATIO; } else { ih = H; iw = H * IMG_RATIO; }
     cx = (W - iw) * 0.5 + iw * CHIMNEY_X;
@@ -228,4 +228,45 @@ document.addEventListener("click", function (e) {
   // předehřátí: kouř je vidět hned po načtení, nezačíná od nuly
   for (var w = 0; w < 160; w++) step(0.05, w * 50);
   requestAnimationFrame(frame);
+})();
+
+// ---------- Hlavy místo písmene O v nápisu PYČO ----------
+// Obrázky: img/hlavy/01.webp, 02.webp, … Při přidání další hlavy stačí zvýšit POCET.
+(function () {
+  var o = document.getElementById("o");
+  if (!o) return;
+  var POCET = 7, ZOBRAZIT = 1000, PAUZA_MIN = 2500, PAUZA_MAX = 6000;
+  var img = document.createElement("img"), bag = [], prev = 0;
+  img.alt = "";
+  o.appendChild(img);
+
+  // Zamíchaný balíček: vystřídají se všichni, než se někdo zopakuje
+  function next() {
+    if (!bag.length) {
+      for (var i = 1; i <= POCET; i++) bag.push(i);
+      for (var j = bag.length - 1; j > 0; j--) {
+        var k = Math.floor(Math.random() * (j + 1)), t = bag[j]; bag[j] = bag[k]; bag[k] = t;
+      }
+      if (bag[bag.length - 1] === prev) bag.unshift(bag.pop());
+    }
+    return (prev = bag.pop());
+  }
+
+  function plan() {
+    var ready = false, waited = false;
+    function show() {
+      if (!ready || !waited) return;
+      o.classList.add("head-on");
+      setTimeout(function () {
+        o.classList.remove("head-on");
+        setTimeout(plan, 250);
+      }, ZOBRAZIT);
+    }
+    var n = next();
+    img.onload = function () { ready = true; show(); };
+    img.onerror = function () { setTimeout(plan, 3000); };
+    img.src = "img/hlavy/" + (n < 10 ? "0" + n : n) + ".webp?v=8";
+    setTimeout(function () { waited = true; show(); }, PAUZA_MIN + Math.random() * (PAUZA_MAX - PAUZA_MIN));
+  }
+  plan();
 })();
