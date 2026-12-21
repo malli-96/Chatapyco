@@ -81,19 +81,26 @@ a { color: var(--amber); }
 }
 .smoke { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero-inner { position: relative; max-width: 900px; width: 100%; }
+/* Posun všech nápisů níž o zhruba dvě výšky nadpisu (na nízkých obrazovkách méně, aby se odpočet vešel) */
+.hero-inner { top: max(0px, min(clamp(64px, 14.4vw, 170px), calc(100vh - 600px))); }
 .hero h1 {
   font-family: var(--head); font-weight: 400; margin: 0 0 4px;
   font-size: clamp(44px, 10vw, 118px); line-height: 1.15;
-  padding: .22em .08em .06em;  /* místo pro háček nad Č – jinak ho background-clip ořízne */
+}
+/* Každá část nápisu má vlastní barevný přechod. Safari na iPhonu jinak po schování a ukázání „O“ písmeno nevykreslí. */
+.hero h1 .g {
+  display: inline-block; padding: .22em 0 .06em;  /* místo pro háček nad Č */
   background: linear-gradient(180deg, #fff1a8 0%, #ffc531 35%, var(--amber) 55%, var(--fire) 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 6px 18px rgba(0,0,0,.7));
 }
+.hero h1 .w { white-space: nowrap; }
 .hero h1 .o { position: relative; display: inline-block; }
-.hero h1 .o.head-on .o-letter { visibility: hidden; }
+.hero h1 .o.head-on .o-letter { opacity: 0; }
 .hero h1 .o img {
   position: absolute; left: 50%; top: 50%; width: 1.1em; height: 1.1em; max-width: none; object-fit: contain;
   transform: translate(-50%, -50%) scale(.3); opacity: 0; transition: transform .16s ease-out, opacity .1s; pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,.6));
 }
 .hero h1 .o.head-on img { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 @media (prefers-reduced-motion: reduce) { .hero h1 .o img { transition: none; } }
