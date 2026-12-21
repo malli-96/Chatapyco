@@ -144,9 +144,9 @@ document.addEventListener("click", function (e) {
   sprite.width = sprite.height = 128;
   var s = sprite.getContext("2d");
   var g = s.createRadialGradient(64, 64, 0, 64, 64, 64);
-  g.addColorStop(0, "rgba(235,232,228,1)");
-  g.addColorStop(0.45, "rgba(215,212,208,.55)");
-  g.addColorStop(1, "rgba(200,198,195,0)");
+  g.addColorStop(0, "rgba(150,146,142,1)");
+  g.addColorStop(0.45, "rgba(130,126,122,.5)");
+  g.addColorStop(1, "rgba(115,112,108,0)");
   s.fillStyle = g;
   s.fillRect(0, 0, 128, 128);
 
@@ -171,17 +171,17 @@ document.addEventListener("click", function (e) {
       vx: (Math.random() - 0.3) * 6 * scale,
       vy: -(22 + Math.random() * 14) * scale,
       r: (7 + Math.random() * 5) * scale,
-      grow: (14 + Math.random() * 9) * scale,
+      grow: (11 + Math.random() * 7) * scale,
       life: 0,
       max: 7 + Math.random() * 3,
       rot: Math.random() * 6.28,
-      a: 0.42 + Math.random() * 0.14
+      a: 0.34 + Math.random() * 0.1
     });
   }
 
   function step(dt, t) {
     acc += dt;
-    while (acc > 0.09) { spawn(); acc -= 0.09; }
+    while (acc > 0.13) { spawn(); acc -= 0.13; }
     for (var i = parts.length - 1; i >= 0; i--) {
       var p = parts[i];
       p.life += dt;
